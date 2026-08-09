@@ -1,3 +1,5 @@
+const SLIDES = ["/img1.png", "/img2.2.png", "/img3.3.png", "/img4.4.png"]
+
 export function Hero() {
   return (
     <section className="bg-muted h-screen pt-(--header-height)">
@@ -26,6 +28,21 @@ export function Hero() {
         {/*<h1 className="heading absolute top-1/2 left-1/2 w-max -translate-1/2 text-center text-9xl leading-30 font-bold tracking-wide">
           Good Food, <br /> No Detours
         </h1>*/}
+
+        <div className="relative aspect-square w-full max-w-120 justify-self-center overflow-hidden rounded-full lg:justify-self-end">
+          {SLIDES.map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className="absolute inset-0 size-full object-cover opacity-0"
+              style={{
+                animation: `hero-crossfade ${SLIDES.length * 3}s infinite`,
+                animationDelay: `${i * 3}s`,
+              }}
+            />
+          ))}
+        </div>
       </div>
     </section>
   )

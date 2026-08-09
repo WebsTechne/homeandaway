@@ -2,6 +2,8 @@
 
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/plus-jakarta-sans";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 :root {
   --font-heading: "Fraunces Variable", serif;
@@ -79,7 +81,11 @@
 
 @layer base {
   * {
-    /*@apply border-border outline-ring/50;*/
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    scroll-behavior: smooth;
   }
   body {
     background-color: var(--background);
@@ -107,4 +113,42 @@
 }
 @utility flex-start {
   @apply flex items-center justify-start;
+}
+
+@keyframes hero-crossfade {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas:
+    "a a a a b b b b b"
+    "c c c d d d e e e";
+  gap: 1rem;
+}
+.bento > div {
+  @apply overflow-clip;
+}
+.bento > :nth-child(1) {
+  grid-area: a;
+}
+.bento > :nth-child(2) {
+  grid-area: b;
+}
+.bento > :nth-child(3) {
+  grid-area: c;
+}
+.bento > :nth-child(4) {
+  grid-area: d;
+}
+.bento > :nth-child(5) {
+  grid-area: e;
 }

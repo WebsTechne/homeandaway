@@ -12,7 +12,9 @@ export function Header() {
   return (
     <header className="bg-muted fixed top-0 z-1000 h-(--header-height) w-full">
       <div className="flex-between mx-auto h-full max-w-300 max-[1199px]:px-4">
-        <img src="/logo2.2.png" alt="Home and Away Logo" />
+        <a href="/" className="contents">
+          <img src="/logo2.2.png" alt="Home and Away Logo" />
+        </a>
 
         <nav>
           <ul className="flex-between gap-6">
