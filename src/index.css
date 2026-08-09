@@ -152,3 +152,14 @@
 .bento > :nth-child(5) {
   grid-area: e;
 }
+
+@media (max-width: 768px) {
+  .bento {
+    grid-template-areas:
+      "a a a a a a"
+      "b b b b b b"
+      "c c c c c c"
+      "d d d d d d"
+      "e e e e e e";
+  }
+}

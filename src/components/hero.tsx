@@ -3,18 +3,18 @@ const SLIDES = ["/img1.png", "/img2.2.png", "/img3.3.png", "/img4.4.png"]
 export function Hero() {
   return (
     <section className="bg-muted h-screen pt-(--header-height)">
-      <div className="flex-between mx-auto h-full max-w-300 max-[1199px]:px-4">
+      <div className="flex-between mx-auto h-full max-w-300 flex-col max-[1199px]:px-4 md:flex-row">
         <div className="space-y-5">
-          <h1 className="heading w-max text-center text-7xl font-bold">
+          <h1 className="heading w-max text-center text-4xl font-bold not-md:mx-auto md:text-7xl">
             Good Food, <br /> No Detours
           </h1>
 
-          <p className="text-muted-foreground max-w-125 text-lg">
+          <p className="text-muted-foreground max-w-125 text-base not-md:mx-auto not-md:text-center md:text-lg">
             Local classics and continental favorites, made fresh daily in the
             heart of Benin City.
           </p>
 
-          <div className="flex-start gap-4">
+          <div className="flex-center md:flex-start flex gap-4">
             <button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 py-2.5 font-bold transition-colors">
               Order Now
             </button>
@@ -29,7 +29,7 @@ export function Hero() {
           Good Food, <br /> No Detours
         </h1>*/}
 
-        <div className="relative aspect-square w-full max-w-120 justify-self-center overflow-hidden rounded-full lg:justify-self-end">
+        <div className="relative aspect-square w-9/10 max-w-120 justify-self-center overflow-hidden rounded-full lg:justify-self-end">
           {SLIDES.map((src, i) => (
             <img
               key={src}

@@ -1,5 +1,7 @@
 import { Search01Icon, ShoppingBasket01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { useScrolledPastHero } from "@/hooks/use-scrolled-past-hero"
+import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
   { label: "Menu", href: "#menu" },
@@ -9,14 +11,21 @@ const NAV_LINKS = [
 ]
 
 export function Header() {
+  const scrolledPastHero = useScrolledPastHero()
+
   return (
-    <header className="bg-muted fixed top-0 z-1000 h-(--header-height) w-full">
+    <header
+      className={cn(
+        "fixed top-0 z-1000 h-(--header-height) w-full backdrop-blur-md",
+        scrolledPastHero ? "bg-background/90" : "bg-muted/90",
+      )}
+    >
       <div className="flex-between mx-auto h-full max-w-300 max-[1199px]:px-4">
         <a href="/" className="contents">
           <img src="/logo2.2.png" alt="Home and Away Logo" />
         </a>
 
-        <nav>
+        <nav className="hidden md:block">
           <ul className="flex-between gap-6">
             {NAV_LINKS.map((link) => (
               <li key={link.label} className="">
@@ -58,7 +67,7 @@ export function Header() {
 
           <button
             type="button"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 py-2.5 text-sm font-bold transition-colors"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 hidden rounded-full px-5 py-2.5 text-sm font-bold transition-colors md:block"
           >
             Order now
           </button>
