@@ -2,9 +2,9 @@ const SLIDES = ["/img1.png", "/img2.2.png", "/img3.3.png", "/img4.4.png"]
 
 export function Hero() {
   return (
-    <section className="bg-muted h-screen pt-(--header-height)">
-      <div className="flex-between mx-auto h-full max-w-300 flex-col max-[1199px]:px-4 md:flex-row">
-        <div className="space-y-5">
+    <section className="bg-muted pt-(--header-height) md:h-screen">
+      <div className="flex-between mx-auto h-full max-w-300 flex-col not-md:gap-10 max-[1199px]:px-4 md:flex-row">
+        <div className="space-y-5 not-md:py-5">
           <h1 className="heading w-max text-center text-4xl font-bold not-md:mx-auto md:text-7xl">
             Good Food, <br /> No Detours
           </h1>
